@@ -21,8 +21,8 @@ Install all seven skills for the full `dev-work` workflow.
 Requires `gh` 2.90 or later.
 
 ```bash
-gh skill install OWNER/dev-work --all --agent claude-code --scope user
-gh skill install OWNER/dev-work --all --agent codex --scope user
+gh skill install strangeblip/skills --all --agent claude-code --scope user
+gh skill install strangeblip/skills --all --agent codex --scope user
 ```
 
 Omit `--scope user` to install into the current project. Append `@VERSION` to a skill name or pass `--pin <tag|sha>` to pin a version. Run `gh skill update` to pick up changes. See the [GitHub CLI manual](https://cli.github.com/manual/gh_skill_install).
@@ -33,7 +33,7 @@ To provision the skills in an [isx](https://isx.run/) agent instance, list the r
 
 ```yaml
 skills:
-  list: [OWNER/dev-work]
+  list: [strangeblip/skills]
 ```
 
 To pin a release, set `ref` and `commit` on the `skills` block. See the [isx agent docs](https://isx.run/docs/agents).
