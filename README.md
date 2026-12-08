@@ -14,34 +14,37 @@ Seven standalone [Agent Skills](https://agentskills.io/specification) for lightw
 
 ## Install
 
-From the root of the project where you want the skills, run:
+Install all seven skills for the full `dev-work` workflow.
+
+### GitHub CLI
+
+Requires `gh` 2.90 or later.
 
 ```bash
-bash /path/to/dev-work/install.sh both
+gh skill install OWNER/dev-work --all --agent claude-code --scope user
+gh skill install OWNER/dev-work --all --agent codex --scope user
 ```
 
-Use `claude` or `codex` to install for one client. Use `--user` immediately after the client to make the skills available across projects. Pass skill names after the options to install a subset:
+Omit `--scope user` to install into the current project. Append `@VERSION` to a skill name or pass `--pin <tag|sha>` to pin a version. Run `gh skill update` to pick up changes. See the [GitHub CLI manual](https://cli.github.com/manual/gh_skill_install).
 
-```bash
-bash /path/to/dev-work/install.sh claude --user dev-build dev-review
+### isx
+
+To provision the skills in an [isx](https://isx.run/) agent instance, list the repository in your template and rebuild it with `isx build`:
+
+```yaml
+skills:
+  list: [OWNER/dev-work]
 ```
 
-The installer copies the selected folders, including references. It accepts identical existing folders and stops if a selected folder differs. Install the full set to give `dev-work` all six phase skills. You can also copy the folders from `skills/` yourself into `.claude/skills/` or `.agents/skills/`.
+To pin a release, set `ref` and `commit` on the `skills` block. See the [isx agent docs](https://isx.run/docs/agents).
 
-If you're hosting this on GitHub, a GitHub CLI version with `gh skill` can install directly from your repo:
+### Manual
 
-```bash
-gh skill install OWNER/dev-work --all --agent claude-code
-gh skill install OWNER/dev-work dev-build --agent codex
-```
-
-Add `--scope user` for a user-wide install. See the [GitHub CLI manual](https://cli.github.com/manual/gh_skill_install).
+Copy the folders from `skills/` into `~/.claude/skills/` or `.claude/skills/` for Claude Code, or `~/.agents/skills/` or `.agents/skills/` for Codex.
 
 ## Use
 
 - **Claude Code.** Invoke `/dev-work` or a phase such as `/dev-review`.
 - **Codex.** Invoke `$dev-work` or a phase such as `$dev-review`.
 
-Try giving `dev-work` a rough feature idea and asking it to identify the first slice. For coding and architecture preferences, start with the [engineering profile template](skills/dev-work/references/engineering-profile.md).
-
-Keep the canonical copies under `skills/`. Installed copies live in each client's skill directory. Bring any changes you want to keep across clients back into this repository.
+For coding and architecture preferences, see the [engineering profile template](skills/dev-work/references/engineering-profile.md).
