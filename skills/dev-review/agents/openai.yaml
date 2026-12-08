@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Review
+  short_description: Review a change for behavior and engineering quality
+  default_prompt: Use $dev-review. Review [diff or PR] against [ticket or brief].
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

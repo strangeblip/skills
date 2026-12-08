@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Shape
+  short_description: Shape one small change with acceptance examples
+  default_prompt: Use $dev-shape. Find the smallest useful slice of [feature].
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

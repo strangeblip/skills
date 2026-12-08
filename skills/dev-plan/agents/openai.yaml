@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Plan
+  short_description: Plan one slice using existing code and architecture
+  default_prompt: 'Use $dev-plan. Plan this slice: [ticket or brief].'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

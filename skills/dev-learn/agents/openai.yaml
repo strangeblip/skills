@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Learn
+  short_description: Turn a correction into targeted lasting guidance
+  default_prompt: 'Use $dev-learn. Classify this correction: [feedback].'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

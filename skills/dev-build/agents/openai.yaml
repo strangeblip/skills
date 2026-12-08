@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Build
+  short_description: Implement and verify one bounded software change
+  default_prompt: 'Use $dev-build. Implement this agreed slice: [ticket or brief].'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Discover
+  short_description: Investigate a feature idea or bug in the codebase
+  default_prompt: Use $dev-discover. Explore the current behavior for [idea or bug].
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: Dev Work
+  short_description: Start or resume a lightweight development workflow
+  default_prompt: 'Use $dev-work. Start from this feature idea: [idea].'
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
